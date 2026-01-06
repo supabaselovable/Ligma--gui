@@ -1,0 +1,177 @@
+local LMG2L = {};
+
+LMG2L["ScreenGui_1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+LMG2L["ScreenGui_1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+LMG2L["Frame_2"] = Instance.new("Frame", LMG2L["ScreenGui_1"]);
+LMG2L["Frame_2"]["BorderSizePixel"] = 0;
+LMG2L["Frame_2"]["BackgroundColor3"] = Color3.fromRGB(236, 236, 236);
+LMG2L["Frame_2"]["Size"] = UDim2.new(0, 634, 0, 304);
+LMG2L["Frame_2"]["Position"] = UDim2.new(0.5, -317, 0.5, -152);
+LMG2L["Frame_2"]["Active"] = true;
+
+LMG2L["UICorner_3"] = Instance.new("UICorner", LMG2L["Frame_2"]);
+
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+
+local function updateInput(input)
+    local delta = input.Position - dragStart
+    LMG2L["Frame_2"].Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+LMG2L["Frame_2"].InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = LMG2L["Frame_2"].Position
+
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+LMG2L["Frame_2"].InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        updateInput(input)
+    end
+end)
+
+LMG2L["ImageLabel_4"] = Instance.new("ImageLabel", LMG2L["Frame_2"]);
+LMG2L["ImageLabel_4"]["BorderSizePixel"] = 0;
+LMG2L["ImageLabel_4"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["ImageLabel_4"]["Image"] = [[rbxassetid://111150563478555]];
+LMG2L["ImageLabel_4"]["Size"] = UDim2.new(0, 30, 0, 32);
+LMG2L["ImageLabel_4"]["BackgroundTransparency"] = 1;
+LMG2L["ImageLabel_4"]["Position"] = UDim2.new(0, 10, 0, 2);
+
+LMG2L["TextLabel_5"] = Instance.new("TextLabel", LMG2L["Frame_2"]);
+LMG2L["TextLabel_5"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_5"]["TextSize"] = 10;
+LMG2L["TextLabel_5"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextLabel_5"]["BackgroundTransparency"] = 1;
+LMG2L["TextLabel_5"]["Size"] = UDim2.new(0, 74, 0, 22);
+LMG2L["TextLabel_5"]["Text"] = [[Ligma]];
+LMG2L["TextLabel_5"]["Position"] = UDim2.new(0, 28, 0, 8);
+
+LMG2L["TextBox_6"] = Instance.new("TextBox", LMG2L["Frame_2"]);
+LMG2L["TextBox_6"]["TextSize"] = 15;
+LMG2L["TextBox_6"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextBox_6"]["Size"] = UDim2.new(0, 410, 0, 246);
+LMG2L["TextBox_6"]["Position"] = UDim2.new(0, 14, 0, 46);
+LMG2L["TextBox_6"]["BorderColor3"] = Color3.fromRGB(107, 107, 107);
+LMG2L["TextBox_6"]["Text"] = [[]];
+
+LMG2L["Frame_7"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_7"]["BorderSizePixel"] = 0;
+LMG2L["Frame_7"]["BackgroundColor3"] = Color3.fromRGB(236, 236, 236);
+LMG2L["Frame_7"]["Size"] = UDim2.new(0, 634, 0, 10);
+LMG2L["Frame_7"]["Position"] = UDim2.new(0, 0, 0, 34);
+
+LMG2L["UICorner_8"] = Instance.new("UICorner", LMG2L["Frame_7"]);
+
+LMG2L["Frame_9"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_9"]["BorderSizePixel"] = 0;
+LMG2L["Frame_9"]["BackgroundColor3"] = Color3.fromRGB(236, 236, 236);
+LMG2L["Frame_9"]["Size"] = UDim2.new(0, 12, 0, 270);
+LMG2L["Frame_9"]["Position"] = UDim2.new(0, 0, 0, 34);
+
+LMG2L["UICorner_a"] = Instance.new("UICorner", LMG2L["Frame_9"]);
+
+LMG2L["Frame_b"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_b"]["BorderSizePixel"] = 0;
+LMG2L["Frame_b"]["BackgroundColor3"] = Color3.fromRGB(236, 236, 236);
+LMG2L["Frame_b"]["Size"] = UDim2.new(0, 208, 0, 264);
+LMG2L["Frame_b"]["Position"] = UDim2.new(0, 426, 0, 40);
+
+LMG2L["UICorner_c"] = Instance.new("UICorner", LMG2L["Frame_b"]);
+
+LMG2L["Frame_d"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_d"]["BorderSizePixel"] = 0;
+LMG2L["Frame_d"]["BackgroundColor3"] = Color3.fromRGB(236, 236, 236);
+LMG2L["Frame_d"]["Size"] = UDim2.new(0, 634, 0, 14);
+LMG2L["Frame_d"]["Position"] = UDim2.new(0, 0, 0, 296);
+
+LMG2L["UICorner_e"] = Instance.new("UICorner", LMG2L["Frame_d"]);
+
+LMG2L["Frame_f"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_f"]["BorderSizePixel"] = 0;
+LMG2L["Frame_f"]["BackgroundColor3"] = Color3.fromRGB(208, 208, 208);
+LMG2L["Frame_f"]["Size"] = UDim2.new(0, 98, 0, 94);
+LMG2L["Frame_f"]["Position"] = UDim2.new(0, 436, 0, 46);
+
+LMG2L["UICorner_10"] = Instance.new("UICorner", LMG2L["Frame_f"]);
+
+LMG2L["TextButton_11"] = Instance.new("TextButton", LMG2L["Frame_2"]);
+LMG2L["TextButton_11"]["TextStrokeTransparency"] = 0.8;
+LMG2L["TextButton_11"]["BorderSizePixel"] = 0;
+LMG2L["TextButton_11"]["TextSize"] = 15;
+LMG2L["TextButton_11"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton_11"]["Size"] = UDim2.new(0, 94, 0, 90);
+LMG2L["TextButton_11"]["Text"] = [[EXE]];
+LMG2L["TextButton_11"]["Position"] = UDim2.new(0, 438, 0, 48);
+
+LMG2L["UICorner_12"] = Instance.new("UICorner", LMG2L["TextButton_11"]);
+
+LMG2L["Frame_13"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_13"]["BorderSizePixel"] = 0;
+LMG2L["Frame_13"]["BackgroundColor3"] = Color3.fromRGB(209, 209, 209);
+LMG2L["Frame_13"]["Size"] = UDim2.new(0, 96, 0, 150);
+LMG2L["Frame_13"]["Position"] = UDim2.new(0, 438, 0, 144);
+
+LMG2L["UICorner_14"] = Instance.new("UICorner", LMG2L["Frame_13"]);
+
+LMG2L["TextButton_15"] = Instance.new("TextButton", LMG2L["Frame_2"]);
+LMG2L["TextButton_15"]["TextStrokeTransparency"] = 0.8;
+LMG2L["TextButton_15"]["BorderSizePixel"] = 0;
+LMG2L["TextButton_15"]["TextSize"] = 15;
+LMG2L["TextButton_15"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton_15"]["Size"] = UDim2.new(0, 92, 0, 146);
+LMG2L["TextButton_15"]["Text"] = [[CLEAR]];
+LMG2L["TextButton_15"]["Position"] = UDim2.new(0, 440, 0, 146);
+
+LMG2L["UICorner_16"] = Instance.new("UICorner", LMG2L["TextButton_15"]);
+
+LMG2L["Frame_17"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_17"]["BorderSizePixel"] = 0;
+LMG2L["Frame_17"]["BackgroundColor3"] = Color3.fromRGB(209, 209, 209);
+LMG2L["Frame_17"]["Size"] = UDim2.new(0, 90, 0, 260);
+LMG2L["Frame_17"]["Position"] = UDim2.new(0, 538, 0, 46);
+
+LMG2L["UICorner_18"] = Instance.new("UICorner", LMG2L["Frame_17"]);
+
+LMG2L["Frame_19"] = Instance.new("Frame", LMG2L["Frame_2"]);
+LMG2L["Frame_19"]["BorderSizePixel"] = 0;
+LMG2L["Frame_19"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["Frame_19"]["Size"] = UDim2.new(0, 86, 0, 256);
+LMG2L["Frame_19"]["Position"] = UDim2.new(0, 540, 0, 48);
+
+LMG2L["UICorner_1a"] = Instance.new("UICorner", LMG2L["Frame_19"]);
+
+LMG2L["TextButton_15"].MouseButton1Click:Connect(function()
+    LMG2L["TextBox_6"].Text = ""
+end)
+
+LMG2L["TextButton_11"].MouseButton1Click:Connect(function()
+    local code = LMG2L["TextBox_6"].Text
+    if code == "" then return end
+    
+    for _, remote in ipairs(game.ReplicatedStorage:GetChildren()) do
+        if remote:IsA("RemoteEvent") then
+            remote:FireServer(code)
+        end
+    end
+end)
+
+return LMG2L["ScreenGui_1"], require;
